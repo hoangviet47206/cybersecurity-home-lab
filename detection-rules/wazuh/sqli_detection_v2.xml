@@ -1,0 +1,67 @@
+<!--
+  sqli_detection_v2.xml - Wazuh rules cho Kịch bản 04 (bản tăng cường)
+  Đích triển khai: /var/ossec/etc/rules/local_rules.xml (thay thế sqli_detection.xml, CÙNG rule ID)
+
+  Cải tiến so với v1:
+    - 100020: bao phủ thêm SID 9000003-9000005 của local-sqli-v2.rules.
+    - 100022: chỉ kết luận "khai thác thành công" khi rows_returned > 0.
+              (Ở v1, request SQLi sau khi đã vá vẫn trả 200 với rows_returned = 0
+               nên vẫn khớp rule 100022 -> báo "thành công" sai.)
+              Mở rộng regex: nháy kép, UNION [ALL] SELECT, tautology số, comment terminator.
+    - 100024 (mới): tương quan nhiều lần SQLi attempt từ cùng IP trong 2 phút.
+  Trạng thái: CHƯA kiểm thử lại - xác minh bằng /var/ossec/bin/wazuh-logtest.
+-->
+<group name="sqli,web,suricata,employee_app,">
+
+  <!-- NIDS: Suricata khớp chữ ký SQLi tùy chỉnh -->
+  <rule id="100020" level="10">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^900000[1-5]$</field>
+    <description>Suricata NIDS: SQL Injection attempt detected on $(dest_ip):$(dest_port) from $(src_ip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+
+  <!-- App log: mọi request tới endpoint tìm kiếm (nền để tương quan) -->
+  <rule id="100021" level="3">
+    <if_sid>86600</if_sid>
+    <field name="app">^employee-management$</field>
+    <field name="endpoint">^/lab/search$</field>
+    <description>Employee App: Search request on /lab/search from $(src_ip) (rows: $(rows_returned))</description>
+  </rule>
+
+  <!-- App log: payload SQLi + HTTP 200 + có dữ liệu trả về => khai thác thành công -->
+  <rule id="100022" level="12">
+    <if_sid>100021</if_sid>
+    <field name="status_code">^200$</field>
+    <field name="rows_returned" type="pcre2">^[1-9]\d*$</field>
+    <field name="query_param" type="pcre2">(?i)(['"]\s*(or|and|\|\||&amp;&amp;)\s*['"\d(]|union\s+(all\s+)?select|\d+\s+(or|and)\s+\d+\s*=\s*\d+|['"]\s*(--|#|/\*))</field>
+    <description>Employee App: Successful SQL Injection confirmed from $(src_ip) - returned $(rows_returned) rows</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+
+  <!-- App log: lỗi cú pháp SQL do đầu vào => đang dò lỗi (probing) -->
+  <rule id="100023" level="8">
+    <if_sid>100021</if_sid>
+    <field name="event_type">^web_search_error$</field>
+    <description>Employee App: SQL Database Error triggered by $(src_ip) - possible SQLi probing</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+
+  <!-- Tương quan: >= 5 cảnh báo NIDS SQLi từ cùng IP trong 120 giây -->
+  <rule id="100024" level="13" frequency="5" timeframe="120">
+    <if_matched_sid>100020</if_matched_sid>
+    <same_field>src_ip</same_field>
+    <description>Repeated SQL Injection attempts from $(src_ip) - possible automated scanner (sqlmap)</description>
+    <mitre>
+      <id>T1190</id>
+      <id>T1595.002</id>
+    </mitre>
+  </rule>
+
+</group>

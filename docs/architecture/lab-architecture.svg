@@ -1,170 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-  <defs>
-    <!-- Arrowhead Markers -->
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
-    </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-    </marker>
-    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
-    </marker>
-    <!-- Subtle Drop Shadow -->
-    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-  </defs>
-
-  <!-- Canvas Background -->
-  <rect x="4" y="4" width="952" height="552" rx="14" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1.5"/>
-
-  <!-- Title -->
-  <text x="480" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a" letter-spacing="0.4">
-    KIẾN TRÚC TỔNG THỂ CYBERSECURITY HOME LAB (SIEM • SOAR • FORENSICS)
-  </text>
-
-  <!-- ==================== NODE 1: KALI LINUX (ATTACKER / C2) ==================== -->
-  <g filter="url(#shadow)">
-    <rect x="36" y="68" width="230" height="175" rx="12" fill="#fff5f5" stroke="#dc2626" stroke-width="1.8"/>
-  </g>
-  <!-- Monitor Icon -->
-  <g transform="translate(126, 86)">
-    <rect x="0" y="0" width="50" height="34" rx="4" fill="#1e293b"/>
-    <rect x="4" y="4" width="42" height="24" rx="2" fill="#0f172a"/>
-    <text x="11" y="20" font-size="11" font-family="monospace" fill="#ef4444" font-weight="bold">&gt;_</text>
-    <rect x="20" y="34" width="10" height="6" fill="#475569"/>
-    <rect x="13" y="40" width="24" height="3.5" rx="1.5" fill="#475569"/>
-  </g>
-  <text x="151" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">Kali Linux (Red Team)</text>
-  <text x="151" y="172" text-anchor="middle" font-size="12.5" font-family="monospace" fill="#7f1d1d">192.168.129.128</text>
-  <rect x="54" y="185" width="194" height="22" rx="5" fill="#fee2e2"/>
-  <text x="151" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">Hydra SSH • Webshell Upload</text>
-  <rect x="54" y="211" width="194" height="22" rx="5" fill="#fee2e2"/>
-  <text x="151" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">C2 Listener (Port 4444)</text>
-
-  <!-- ==================== NODE 2: UBUNTU TARGET (ENDPOINT) ==================== -->
-  <g filter="url(#shadow)">
-    <rect x="365" y="68" width="230" height="175" rx="12" fill="#fff8eb" stroke="#ea580c" stroke-width="1.8"/>
-  </g>
-  <!-- Server Stack Icon -->
-  <g transform="translate(455, 85)">
-    <rect x="0" y="0" width="50" height="12" rx="3" fill="#ea580c"/>
-    <circle cx="8" cy="6" r="2" fill="#fff"/>
-    <rect x="15" y="4.5" width="18" height="3" rx="1" fill="#fed7aa"/>
-    <rect x="0" y="15" width="50" height="12" rx="3" fill="#ea580c"/>
-    <circle cx="8" cy="21" r="2" fill="#fff"/>
-    <rect x="15" y="19.5" width="18" height="3" rx="1" fill="#fed7aa"/>
-    <rect x="0" y="30" width="50" height="12" rx="3" fill="#ea580c"/>
-    <circle cx="8" cy="36" r="2" fill="#fff"/>
-    <rect x="15" y="34.5" width="18" height="3" rx="1" fill="#fed7aa"/>
-    <circle cx="48" cy="3" r="7" fill="#dc2626" stroke="#fff8eb" stroke-width="2"/>
-  </g>
-  <text x="480" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">Ubuntu Target</text>
-  <text x="480" y="172" text-anchor="middle" font-size="12.5" font-family="monospace" fill="#7c2d12">192.168.129.129 (ens34)</text>
-  <rect x="383" y="185" width="194" height="22" rx="5" fill="#ffedd5"/>
-  <text x="480" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">SSH :2222 • Node.js App :8000</text>
-  <rect x="383" y="211" width="194" height="22" rx="5" fill="#ffedd5"/>
-  <text x="480" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">Wazuh Agent • FIM • YARA • iptables</text>
-
-  <!-- ==================== NODE 3: WAZUH MANAGER (SIEM) ==================== -->
-  <g filter="url(#shadow)">
-    <rect x="694" y="68" width="230" height="175" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
-  </g>
-  <!-- Shield Check Icon -->
-  <g transform="translate(788, 84)">
-    <path d="M21 2 L40 9 V22 C40 33 32 41 21 45 C10 41 2 33 2 22 V9 Z" fill="#0284c7"/>
-    <path d="M13 23 L19 29 L30 16" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <text x="809" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#075985">Wazuh Manager (SIEM)</text>
-  <text x="809" y="172" text-anchor="middle" font-size="12.5" font-family="monospace" fill="#0c4a6e">192.168.129.131</text>
-  <rect x="712" y="185" width="194" height="22" rx="5" fill="#e0f2fe"/>
-  <text x="809" y="200" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Rules: 100001 (L10) • 100005 (L12)</text>
-  <rect x="712" y="211" width="194" height="22" rx="5" fill="#e0f2fe"/>
-  <text x="809" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Active Response • API :55000</text>
-
-  <!-- ==================== NODE 4: SOC ANALYST (BOTTOM LEFT) ==================== -->
-  <g filter="url(#shadow)">
-    <rect x="145" y="335" width="275" height="145" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
-  </g>
-  <!-- Analyst Icon -->
-  <g transform="translate(263, 350)">
-    <circle cx="19" cy="11" r="10" fill="#4f46e5"/>
-    <path d="M3 37 C3 27 10 22 19 22 C28 22 35 27 35 37 Z" fill="#4f46e5"/>
-  </g>
-  <text x="282" y="408" text-anchor="middle" font-size="14.5" font-weight="700" fill="#312e81">SOC Analyst &amp; Forensics</text>
-  <text x="282" y="429" text-anchor="middle" font-size="11.5" fill="#4338ca">Wazuh Dashboard • Wireshark (PCAP)</text>
-  <rect x="167" y="442" width="230" height="24" rx="6" fill="#e0e7ff"/>
-  <text x="282" y="458" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">Cô lập iptables • Quarantine • Hardening</text>
-
-  <!-- ==================== NODE 5: SOAR STACK (BOTTOM RIGHT) ==================== -->
-  <g filter="url(#shadow)">
-    <rect x="540" y="335" width="275" height="145" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
-  </g>
-  <!-- Automation / Gear-Flow Icon -->
-  <g transform="translate(657, 351)">
-    <circle cx="10" cy="18" r="7" fill="none" stroke="#7c3aed" stroke-width="3"/>
-    <circle cx="32" cy="10" r="6" fill="#7c3aed"/>
-    <circle cx="32" cy="27" r="6" fill="#7c3aed"/>
-    <line x1="17" y1="15" x2="26" y2="11" stroke="#7c3aed" stroke-width="2.5"/>
-    <line x1="17" y1="21" x2="26" y2="26" stroke="#7c3aed" stroke-width="2.5"/>
-  </g>
-  <text x="677" y="408" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5b21b6">SOAR Stack (n8n + Telegram)</text>
-  <text x="677" y="429" text-anchor="middle" font-size="11.5" fill="#6d28d9">n8n :5678 • ngrok HTTPS • Telegram Bot</text>
-  <rect x="562" y="442" width="230" height="24" rx="6" fill="#ede9fe"/>
-  <text x="677" y="458" text-anchor="middle" font-size="11" font-weight="600" fill="#6d28d9">Wazuh_SOC.json • Tele_to_Wazuh.json</text>
-
-  <!-- ==================== CONNECTIONS & LABELS ==================== -->
-  <!-- 1. Kali -> Ubuntu (Attack Flow) -->
-  <line x1="266" y1="138" x2="357" y2="138" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
-  <text x="315" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dc2626">SSH / Webshell</text>
-
-  <!-- 2. Ubuntu -> Kali (C2 Outbound) -->
-  <line x1="365" y1="178" x2="274" y2="178" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
-  <text x="316" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#991b1b">C2 Outbound :4444</text>
-
-  <!-- 3. Ubuntu -> Wazuh Manager (Logs & Alerts) -->
-  <line x1="595" y1="138" x2="686" y2="138" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow-slate)"/>
-  <text x="644" y="128" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Logs / FIM / YARA</text>
-
-  <!-- 4. Wazuh Manager -> Ubuntu (Active Response) -->
-  <line x1="694" y1="178" x2="603" y2="178" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
-  <text x="645" y="196" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">Active Response</text>
-
-  <!-- 5. Wazuh Manager <-> SOAR Stack (Webhook Alert & API Ban) -->
-  <line x1="765" y1="243" x2="730" y2="327" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
-  <line x1="705" y1="335" x2="740" y2="251" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-purple)"/>
-  <rect x="756" y="272" width="140" height="36" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
-  <text x="826" y="287" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">Webhook Alert (L10)</text>
-  <text x="826" y="301" text-anchor="middle" font-size="10" fill="#7c3aed">API Ban (:55000)</text>
-
-  <!-- 6. SOAR Stack <-> SOC Analyst (Telegram Alert & Manual Ban) -->
-  <line x1="540" y1="395" x2="428" y2="395" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
-  <line x1="420" y1="422" x2="532" y2="422" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
-  <text x="480" y="386" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6d28d9">Telegram Alert</text>
-  <text x="480" y="438" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">Nút Manual Ban</text>
-
-  <!-- 7. SOC Analyst <-> Ubuntu Target (Forensics & Containment) -->
-  <line x1="335" y1="335" x2="430" y2="250" stroke="#2563eb" stroke-width="2.2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
-  <rect x="206" y="272" width="166" height="36" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
-  <text x="289" y="287" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">PCAP Forensics (tcpdump)</text>
-  <text x="289" y="301" text-anchor="middle" font-size="10" fill="#2563eb">Cô lập &amp; Cách ly Endpoint</text>
-
-  <!-- ==================== LEGEND ==================== -->
-  <line x1="36" y1="506" x2="924" y2="506" stroke="#e2e8f0" stroke-width="1"/>
-
-  <line x1="65" y1="530" x2="98" y2="530" stroke="#dc2626" stroke-width="3"/>
-  <text x="106" y="534" font-size="11.5" font-weight="600" fill="#334155">Tấn công &amp; C2 (Red Team)</text>
-
-  <line x1="295" y1="530" x2="328" y2="530" stroke="#475569" stroke-width="3"/>
-  <text x="336" y="534" font-size="11.5" font-weight="600" fill="#334155">Thu thập Log (Wazuh)</text>
-
-  <line x1="505" y1="530" x2="538" y2="530" stroke="#7c3aed" stroke-width="3"/>
-  <text x="546" y="534" font-size="11.5" font-weight="600" fill="#334155">Điều phối SOAR (n8n)</text>
-
-  <line x1="715" y1="530" x2="748" y2="530" stroke="#2563eb" stroke-width="3"/>
-  <text x="756" y="534" font-size="11.5" font-weight="600" fill="#334155">Phân tích &amp; Ứng phó</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 956" width="1280" height="956" font-family="Segoe UI, Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<marker id="mR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L10 5 L0 9.5 z" fill="#dc2626"/></marker><marker id="mG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L10 5 L0 9.5 z" fill="#475569"/></marker><marker id="mB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L10 5 L0 9.5 z" fill="#2563eb"/></marker><marker id="mE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L10 5 L0 9.5 z" fill="#16a34a"/></marker><marker id="mP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5 L10 5 L0 9.5 z" fill="#7c3aed"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/></filter>
+</defs>
+<rect x="1" y="1" width="1278" height="954" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">Kiến trúc tổng thể Cybersecurity Home Lab</text>
+<text x="40" y="70" font-size="13" fill="#64748b">SIEM (Wazuh) · NIDS (Suricata) · Malware scanning (YARA) · SOAR (Shuffle + Telegram) · Network forensics</text>
+<rect x="30" y="96" width="300" height="640" rx="14" fill="#fff5f5" stroke="#fecaca" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="46" y="118" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#dc2626">ATTACKER</text>
+<rect x="470" y="96" width="340" height="640" rx="14" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="486" y="118" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#ea580c">MONITORED ENDPOINT</text>
+<rect x="945" y="96" width="310" height="640" rx="14" fill="#f5faff" stroke="#bae6fd" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="961" y="118" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0284c7">SOC / SIEM / SOAR</text>
+<g filter="url(#sh)"><rect x="55" y="200" width="250" height="216" rx="12" fill="#fff" stroke="#dc2626" stroke-opacity="0.35" stroke-width="1.2"/></g>
+<path d="M67 200 H293 A12 12 0 0 1 305 212 V205 H55 V212 A12 12 0 0 1 67 200 Z" fill="#dc2626"/>
+<circle cx="91" cy="240" r="21" fill="#fef2f2" stroke="#dc2626" stroke-opacity="0.25"/>
+<rect x="77" y="229" width="28" height="22" rx="4" fill="#dc2626"/><text x="82" y="244.5" font-family="'Cascadia Mono', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#fff">&gt;_</text>
+<text x="123" y="237" font-size="15" font-weight="700" fill="#0f172a">Kali Linux</text>
+<text x="123" y="255" font-size="11.5" fill="#64748b">Attacker</text>
+<text x="71" y="282" font-family="'Cascadia Mono', Consolas, Menlo, monospace" font-size="12" font-weight="600" fill="#991b1b">192.168.129.128</text>
+<rect x="71" y="300" width="218" height="22" rx="6" fill="#fee2e2"/>
+<text x="81" y="315" font-size="11.5"  font-weight="600" fill="#991b1b">Hydra · SSH brute-force</text>
+<rect x="71" y="327" width="218" height="22" rx="6" fill="#fee2e2"/>
+<text x="81" y="342" font-size="11.5"  font-weight="600" fill="#991b1b">Webshell upload</text>
+<rect x="71" y="354" width="218" height="22" rx="6" fill="#fee2e2"/>
+<text x="81" y="369" font-size="11.5"  font-weight="600" fill="#991b1b">SQL Injection (curl)</text>
+<rect x="71" y="381" width="218" height="22" rx="6" fill="#fee2e2"/>
+<text x="81" y="396" font-size="11.5"  font-weight="600" fill="#991b1b">C2 listener :4444</text>
+<g filter="url(#sh)"><rect x="500" y="130" width="280" height="378" rx="12" fill="#fff" stroke="#ea580c" stroke-opacity="0.35" stroke-width="1.2"/></g>
+<path d="M512 130 H768 A12 12 0 0 1 780 142 V135 H500 V142 A12 12 0 0 1 512 130 Z" fill="#ea580c"/>
+<circle cx="536" cy="170" r="21" fill="#fff7ed" stroke="#ea580c" stroke-opacity="0.25"/>
+<rect x="523" y="158" width="26" height="6.5" rx="2" fill="#ea580c"/><circle cx="527.5" cy="161.25" r="1.4" fill="#fff"/><rect x="523" y="166.5" width="26" height="6.5" rx="2" fill="#ea580c"/><circle cx="527.5" cy="169.75" r="1.4" fill="#fff"/><rect x="523" y="175" width="26" height="6.5" rx="2" fill="#ea580c"/><circle cx="527.5" cy="178.25" r="1.4" fill="#fff"/>
+<text x="568" y="167" font-size="15" font-weight="700" fill="#0f172a">Ubuntu Server</text>
+<text x="568" y="185" font-size="11.5" fill="#64748b">Target endpoint</text>
+<text x="516" y="212" font-family="'Cascadia Mono', Consolas, Menlo, monospace" font-size="12" font-weight="600" fill="#9a3412">192.168.129.129 (ens34)</text>
+<text x="516" y="244" font-size="10" font-weight="700" letter-spacing="1" fill="#64748b">SERVICES</text>
+<line x1="578.8" y1="240" x2="764" y2="240" stroke="#e2e8f0"/>
+<rect x="516" y="257" width="248" height="22" rx="6" fill="#ffedd5"/>
+<text x="526" y="272" font-size="11.5"  font-weight="600" fill="#9a3412">OpenSSH :2222</text>
+<rect x="516" y="284" width="248" height="22" rx="6" fill="#ffedd5"/>
+<text x="526" y="299" font-size="11.5"  font-weight="600" fill="#9a3412">Node.js app :8000</text>
+<rect x="516" y="311" width="248" height="22" rx="6" fill="#ffedd5"/>
+<text x="526" y="326" font-size="11.5"  font-weight="600" fill="#9a3412">MySQL (classicmodels)</text>
+<text x="516" y="352" font-size="10" font-weight="700" letter-spacing="1" fill="#64748b">SENSORS</text>
+<line x1="573.2" y1="348" x2="764" y2="348" stroke="#e2e8f0"/>
+<rect x="516" y="365" width="248" height="22" rx="6" fill="#ffedd5"/>
+<text x="526" y="380" font-size="11.5"  font-weight="600" fill="#9a3412">Wazuh Agent · FIM realtime</text>
+<rect x="516" y="392" width="248" height="22" rx="6" fill="#ffedd5"/>
+<text x="526" y="407" font-size="11.5"  font-weight="600" fill="#9a3412">YARA (Active Response)</text>
+<rect x="516" y="419" width="248" height="22" rx="6" fill="#ffedd5"/>
+<text x="526" y="434" font-size="11.5"  font-weight="600" fill="#9a3412">Suricata NIDS → eve.json</text>
+<rect x="516" y="446" width="248" height="22" rx="6" fill="#ffedd5"/>
+<text x="526" y="461" font-size="11.5"  font-weight="600" fill="#9a3412">App log → app.json</text>
+<rect x="516" y="473" width="248" height="22" rx="6" fill="#ffedd5"/>
+<text x="526" y="488" font-size="11.5"  font-weight="600" fill="#9a3412">iptables · tcpdump</text>
+<g filter="url(#sh)"><rect x="975" y="130" width="250" height="216" rx="12" fill="#fff" stroke="#0284c7" stroke-opacity="0.35" stroke-width="1.2"/></g>
+<path d="M987 130 H1213 A12 12 0 0 1 1225 142 V135 H975 V142 A12 12 0 0 1 987 130 Z" fill="#0284c7"/>
+<circle cx="1011" cy="170" r="21" fill="#f0f9ff" stroke="#0284c7" stroke-opacity="0.25"/>
+<path d="M1011 156 L1023 161 V169 C1023 177 1017 182 1011 184 C1005 182 999 177 999 169 V161 Z" fill="#0284c7"/><path d="M1006 170 L1010 174 L1017 166" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1043" y="167" font-size="15" font-weight="700" fill="#0f172a">Wazuh Manager</text>
+<text x="1043" y="185" font-size="11.5" fill="#64748b">SIEM</text>
+<text x="991" y="212" font-family="'Cascadia Mono', Consolas, Menlo, monospace" font-size="12" font-weight="600" fill="#075985">192.168.129.131</text>
+<rect x="991" y="230" width="218" height="22" rx="6" fill="#e0f2fe"/>
+<text x="1001" y="245" font-size="11.5"  font-weight="600" fill="#075985">Rules 100001 · 100005</text>
+<rect x="991" y="257" width="218" height="22" rx="6" fill="#e0f2fe"/>
+<text x="1001" y="272" font-size="11.5"  font-weight="600" fill="#075985">Rules 100020 – 100023</text>
+<rect x="991" y="284" width="218" height="22" rx="6" fill="#e0f2fe"/>
+<text x="1001" y="299" font-size="11.5"  font-weight="600" fill="#075985">Active Response</text>
+<rect x="991" y="311" width="218" height="22" rx="6" fill="#e0f2fe"/>
+<text x="1001" y="326" font-size="11.5"  font-weight="600" fill="#075985">REST API :55000</text>
+<g filter="url(#sh)"><rect x="975" y="425" width="250" height="136" rx="12" fill="#fff" stroke="#7c3aed" stroke-opacity="0.35" stroke-width="1.2"/></g>
+<path d="M987 425 H1213 A12 12 0 0 1 1225 437 V430 H975 V437 A12 12 0 0 1 987 425 Z" fill="#7c3aed"/>
+<circle cx="1011" cy="465" r="21" fill="#f5f3ff" stroke="#7c3aed" stroke-opacity="0.25"/>
+<circle cx="1003" cy="465" r="5" fill="none" stroke="#7c3aed" stroke-width="2.4"/><circle cx="1020" cy="457" r="4.5" fill="#7c3aed"/><circle cx="1020" cy="473" r="4.5" fill="#7c3aed"/><path d="M1008 463 L1016 459 M1008 467 L1016 471" stroke="#7c3aed" stroke-width="2"/>
+<text x="1043" y="462" font-size="15" font-weight="700" fill="#0f172a">Shuffle SOAR</text>
+<text x="1043" y="480" font-size="11.5" fill="#64748b">Prototype: n8n + ngrok</text>
+<rect x="991" y="499" width="218" height="22" rx="6" fill="#ede9fe"/>
+<text x="1001" y="514" font-size="11.5"  font-weight="600" fill="#5b21b6">Webhook ← Wazuh</text>
+<rect x="991" y="526" width="218" height="22" rx="6" fill="#ede9fe"/>
+<text x="1001" y="541" font-size="11.5"  font-weight="600" fill="#5b21b6">Telegram bot · nút [Ban]</text>
+<g filter="url(#sh)"><rect x="975" y="625" width="250" height="82" rx="12" fill="#fff" stroke="#4f46e5" stroke-opacity="0.35" stroke-width="1.2"/></g>
+<path d="M987 625 H1213 A12 12 0 0 1 1225 637 V630 H975 V637 A12 12 0 0 1 987 625 Z" fill="#4f46e5"/>
+<circle cx="1011" cy="665" r="21" fill="#eef2ff" stroke="#4f46e5" stroke-opacity="0.25"/>
+<circle cx="1011" cy="659" r="6" fill="#4f46e5"/><path d="M1000 677 C1000 668 1005 666 1011 666 C1017 666 1022 668 1022 677 Z" fill="#4f46e5"/>
+<text x="1043" y="662" font-size="15" font-weight="700" fill="#0f172a">SOC Analyst</text>
+<text x="1043" y="680" font-size="11.5" fill="#64748b">Dashboard · Telegram</text>
+<path d="M305 300 H496" fill="none" stroke="#dc2626" stroke-width="2.2"  marker-end="url(#mR)" />
+<rect x="353.02" y="288" width="97.96000000000001" height="24" rx="12" fill="#fff" stroke="#dc2626" stroke-opacity="0.35"/>
+<circle cx="366.02" cy="300" r="9" fill="#dc2626"/><text x="366.02" y="303.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<text x="384.02" y="304" font-size="11.5" font-weight="600" fill="#dc2626">SSH :2222</text>
+<path d="M305 350 H496" fill="none" stroke="#dc2626" stroke-width="2.2"  marker-end="url(#mR)" />
+<rect x="349.8" y="338" width="104.4" height="24" rx="12" fill="#fff" stroke="#dc2626" stroke-opacity="0.35"/>
+<circle cx="362.8" cy="350" r="9" fill="#dc2626"/><text x="362.8" y="353.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<text x="380.8" y="354" font-size="11.5" font-weight="600" fill="#dc2626">HTTP :8000</text>
+<path d="M500 410 H309" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mR)" />
+<rect x="356.24" y="398" width="91.52000000000001" height="24" rx="12" fill="#fff" stroke="#dc2626" stroke-opacity="0.35"/>
+<circle cx="369.24" cy="410" r="9" fill="#dc2626"/><text x="369.24" y="413.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<text x="387.24" y="414" font-size="11.5" font-weight="600" fill="#dc2626">C2 :4444</text>
+<path d="M780 210 H971" fill="none" stroke="#475569" stroke-width="2.2"  marker-end="url(#mG)" />
+<rect x="822.58" y="198" width="110.84" height="24" rx="12" fill="#fff" stroke="#475569" stroke-opacity="0.35"/>
+<circle cx="835.58" cy="210" r="9" fill="#475569"/><text x="835.58" y="213.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="853.58" y="214" font-size="11.5" font-weight="600" fill="#475569">Agent :1514</text>
+<path d="M975 270 H784" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mE)" />
+<rect x="816.14" y="258" width="123.72000000000001" height="24" rx="12" fill="#fff" stroke="#16a34a" stroke-opacity="0.35"/>
+<circle cx="829.14" cy="270" r="9" fill="#16a34a"/><text x="829.14" y="273.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="847.14" y="274" font-size="11.5" font-weight="600" fill="#16a34a">firewall-drop</text>
+<path d="M1055 346 V421" fill="none" stroke="#7c3aed" stroke-width="2.2"  marker-end="url(#mP)" />
+<rect x="1012.46" y="372" width="85.08000000000001" height="24" rx="12" fill="#fff" stroke="#7c3aed" stroke-opacity="0.35"/>
+<circle cx="1025.46" cy="384" r="9" fill="#7c3aed"/><text x="1025.46" y="387.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<text x="1043.46" y="388" font-size="11.5" font-weight="600" fill="#7c3aed">Webhook</text>
+<path d="M1155 425 V350" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#mP)" />
+<rect x="1125.34" y="372" width="59.32" height="24" rx="12" fill="#fff" stroke="#7c3aed" stroke-opacity="0.35"/>
+<circle cx="1138.34" cy="384" r="9" fill="#7c3aed"/><text x="1138.34" y="387.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
+<text x="1156.34" y="388" font-size="11.5" font-weight="600" fill="#7c3aed">API</text>
+<path d="M1100 561 V621" fill="none" stroke="#7c3aed" stroke-width="2.2"  marker-end="url(#mP)" marker-start="url(#mP)"/>
+<rect x="1049.14" y="579" width="101.72000000000001" height="24" rx="12" fill="#fff" stroke="#7c3aed" stroke-opacity="0.35"/>
+<text x="1058.14" y="595" font-size="11.5" font-weight="600" fill="#7c3aed">Alert / [Ban]</text>
+<path d="M975 666 H640 V512" fill="none" stroke="#2563eb" stroke-width="2.2"  marker-end="url(#mB)" marker-start="url(#mB)"/>
+<rect x="725.94" y="654" width="188.12" height="24" rx="12" fill="#fff" stroke="#2563eb" stroke-opacity="0.35"/>
+<circle cx="738.94" cy="666" r="9" fill="#2563eb"/><text x="738.94" y="669.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">7</text>
+<text x="756.94" y="670" font-size="11.5" font-weight="600" fill="#2563eb">Forensics · Containment</text>
+<text x="40" y="780" font-size="11" font-weight="700" letter-spacing="1.2" fill="#64748b">LUỒNG XỬ LÝ</text>
+<circle cx="49" cy="800" r="9" fill="#dc2626"/><text x="49" y="804" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+<text x="66" y="804" font-size="12" fill="#334155">Kali tấn công: SSH brute-force, upload webshell, SQLi</text>
+<circle cx="49" cy="824" r="9" fill="#dc2626"/><text x="49" y="828" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+<text x="66" y="828" font-size="12" fill="#334155">Webshell mở reverse shell ra C2 (:4444)</text>
+<circle cx="49" cy="848" r="9" fill="#475569"/><text x="49" y="852" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+<text x="66" y="852" font-size="12" fill="#334155">Agent gửi auth.log, FIM/YARA, eve.json, app.json về Manager</text>
+<circle cx="49" cy="872" r="9" fill="#7c3aed"/><text x="49" y="876" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+<text x="66" y="876" font-size="12" fill="#334155">Rule kích hoạt → webhook sang Shuffle → Telegram</text>
+<circle cx="649" cy="800" r="9" fill="#16a34a"/><text x="649" y="804" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+<text x="666" y="804" font-size="12" fill="#334155">Active Response: firewall-drop chặn IP tấn công</text>
+<circle cx="649" cy="824" r="9" fill="#7c3aed"/><text x="649" y="828" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
+<text x="666" y="828" font-size="12" fill="#334155">Analyst bấm [Ban] → Shuffle gọi Wazuh API</text>
+<circle cx="649" cy="848" r="9" fill="#2563eb"/><text x="649" y="852" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">7</text>
+<text x="666" y="852" font-size="12" fill="#334155">Analyst điều tra PCAP, cô lập iptables, vá mã nguồn</text>
+<line x1="40" y1="904" x2="1240" y2="904" stroke="#e2e8f0"/>
+<line x1="40" y1="926" x2="70" y2="926" stroke="#dc2626" stroke-width="3" />
+<text x="78" y="930" font-size="11.5" font-weight="600" fill="#334155">Tấn công / C2</text>
+<line x1="195.72000000000003" y1="926" x2="225.72000000000003" y2="926" stroke="#475569" stroke-width="3" />
+<text x="233.72000000000003" y="930" font-size="11.5" font-weight="600" fill="#334155">Thu thập log (telemetry)</text>
+<line x1="422.28000000000003" y1="926" x2="452.28000000000003" y2="926" stroke="#2563eb" stroke-width="3" />
+<text x="460.28000000000003" y="930" font-size="11.5" font-weight="600" fill="#334155">Cảnh báo &amp; điều tra</text>
+<line x1="616.6400000000001" y1="926" x2="646.6400000000001" y2="926" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="654.6400000000001" y="930" font-size="11.5" font-weight="600" fill="#334155">Ứng phó / ngăn chặn</text>
+<line x1="811.0000000000001" y1="926" x2="841.0000000000001" y2="926" stroke="#7c3aed" stroke-width="3" />
+<text x="849.0000000000001" y="930" font-size="11.5" font-weight="600" fill="#334155">Điều phối SOAR</text>
 </svg>

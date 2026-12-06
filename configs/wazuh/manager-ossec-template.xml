@@ -1,0 +1,37 @@
+<!--
+  Mẫu cấu hình Wazuh Manager (/var/ossec/etc/ossec.conf) dùng trong lab.
+  Đây là TEMPLATE tham khảo: thay các giá trị viết HOA (SOAR_HOST, WEBHOOK_ID) theo môi trường của bạn,
+  KHÔNG commit hook URL / API key thật lên GitHub.
+-->
+<ossec_config>
+
+  <!-- Kịch bản 02 - Auto-Ban: chặn IP nguồn khi rule 100001 kích hoạt -->
+  <active-response>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100001</rules_id>
+    <timeout>600</timeout>  <!-- tự gỡ chặn sau 10 phút; bỏ dòng này để chặn vĩnh viễn -->
+  </active-response>
+
+  <!-- Kịch bản 03 - YARA: quét tệp mới khi FIM phát hiện tệp được thêm (rule 554) -->
+  <command>
+    <name>yara_scanner</name>
+    <executable>yara_scanner.sh</executable>
+    <timeout_allowed>no</timeout_allowed>
+  </command>
+
+  <active-response>
+    <command>yara_scanner</command>
+    <location>local</location>
+    <rules_id>554</rules_id>
+  </active-response>
+
+  <!-- Kịch bản 02 - Manual Ban: đẩy cảnh báo sang SOAR (Shuffle / n8n webhook) -->
+  <integration>
+    <name>shuffle</name>
+    <hook_url>https://SOAR_HOST/api/v1/hooks/WEBHOOK_ID</hook_url>
+    <rule_id>100001</rule_id>
+    <alert_format>json</alert_format>
+  </integration>
+
+</ossec_config>

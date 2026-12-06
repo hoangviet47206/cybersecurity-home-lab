@@ -1,0 +1,33 @@
+<!--
+  webshell_detection_v2.xml - Decoder + rule cho cảnh báo YARA (bản tăng cường)
+
+  Cải tiến so với v1:
+    - Decoder con tách trường yara_rule và yara_file => có thể lọc/thống kê trên dashboard
+      và truyền đường dẫn tệp sang Active Response/SOAR (cách ly tự động).
+    - Rule 100005 hiển thị tên rule YARA và tệp bị phát hiện trong description.
+  Trạng thái: CHƯA kiểm thử lại - xác minh bằng /var/ossec/bin/wazuh-logtest với dòng log mẫu:
+    wazuh-yara: Malware detected! Rule: Webshell_Detection /srv/app/public/uploads/shell.js - File: /srv/app/public/uploads/shell.js
+-->
+
+<!-- ===== /var/ossec/etc/decoders/local_decoder.xml ===== -->
+<decoder name="custom-yara-webshell">
+  <prematch>^wazuh-yara: </prematch>
+</decoder>
+
+<decoder name="custom-yara-webshell-fields">
+  <parent>custom-yara-webshell</parent>
+  <regex type="pcre2">Rule: (\S+) .+ - File: (.+)$</regex>
+  <order>yara_rule,yara_file</order>
+</decoder>
+
+<!-- ===== /var/ossec/etc/rules/local_rules.xml ===== -->
+<group name="local,syslog,yara,">
+  <rule id="100005" level="12">
+    <decoded_as>custom-yara-webshell</decoded_as>
+    <match>Malware detected</match>
+    <description>YARA: $(yara_rule) matched uploaded file $(yara_file) on Employee Management</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+  </rule>
+</group>

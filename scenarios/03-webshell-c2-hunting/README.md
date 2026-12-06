@@ -1,48 +1,104 @@
-# Kịch bản 03: Phát hiện Webshell, Phân tích C2 và Cô lập Mạng
+# Kịch bản 03 — Phát hiện Webshell (FIM + YARA), Điều tra C2 & Cô lập Mạng
+
+| Thuộc tính | Giá trị |
+|---|---|
+| **MITRE ATT&CK** | `T1505.003` (Server Software Component: Web Shell) · `T1059.004` (Unix Shell) |
+| **Custom Rule & Decoder** | Decoder `custom-yara-webshell` · Rule `100005` (Level 12) |
+| **Công cụ & Cơ chế** | Wazuh FIM realtime (`rule 554`) · YARA · `yara_scanner.sh` · `tcpdump` · Wireshark · `iptables` |
+| **Artifacts & Evidence** | [`webshell_detection.yar`](../../detection-rules/yara/webshell_detection.yar) ([v2](../../detection-rules/yara/webshell_detection_v2.yar)) · [`webshell_detection.xml`](../../detection-rules/wazuh/webshell_detection.xml) ([v2](../../detection-rules/wazuh/webshell_detection_v2.xml)) · [`yara_scanner.sh`](../../scripts/wazuh/yara_scanner.sh) · [`c2_traffic.pcap`](../../evidence/03-webshell-c2-hunting/c2_traffic.pcap) · [`malware_hash.txt`](../../evidence/03-webshell-c2-hunting/malware_hash.txt) |
+
+---
 
 ## 1. Mục tiêu
 
-Mô phỏng ứng phó sự cố đa lớp từ Endpoint đến Network: **Wazuh FIM + YARA** phát hiện Webshell (`Rule 100005`, Level 12, `T1505.003`), **`tcpdump`/Wireshark** truy vết C2, **`iptables`** cô lập hai chiều.
+Mô phỏng trọn vẹn quy trình ứng phó sự cố (**Incident Response**) đa lớp từ Endpoint tới Network khi máy chủ web Node.js (`employee-management`) bị tải lên Webshell và mở kết nối ra máy chủ Command & Control (C2):
 
-| Giai đoạn | Cơ chế |
-|---|---|
-| 1. Chuẩn bị | Web App `employee-management` + FIM giám sát `public/uploads` |
-| 2. Phát hiện | Active Response + YARA + Rule `100005` |
-| 3. Điều tra mạng | `tcpdump` & Wireshark xác định IOC C2 |
-| 4. Ứng phó | `iptables` + Quarantine + `chmod` |
+1. **Detection:** Giám sát thư mục `public/uploads` bằng Wazuh FIM thời gian thực; tự động gọi YARA quét tệp mới và sinh cảnh báo Level 12 trên SIEM.
+2. **Network Forensics:** Thu giữ lưu lượng mạng bằng `tcpdump`, phân tích TCP Stream trên Wireshark để xác nhận hành vi kết nối ra C2 và dữ liệu bị lộ.
+3. **Containment, Eradication & Hardening:** Cô lập IP C2 hai chiều bằng `iptables`, cách ly mã độc vào `/var/quarantine` (`chmod 000`), và siết quyền thư mục upload (`777` → `755`).
 
-## 2. Kiến trúc Lab
+---
+
+## 2. Kiến trúc & Luồng xử lý
 
 <p align="center">
-  <img src="diagrams/architecture_03.svg" width="100%" alt="Sơ đồ kiến trúc phát hiện Webshell và C2">
+  <img src="diagrams/architecture.svg" width="100%" alt="Sơ đồ kiến trúc Kịch bản 03 - Webshell Detection và C2 Hunting">
 </p>
 
-| Thành phần | Vai trò | Địa chỉ |
+---
+
+## 3. Triển khai & Bằng chứng thực nghiệm
+
+### Giai đoạn 1 — Phát hiện Webshell trên Endpoint (FIM + YARA → Rule `100005`)
+
+Thư mục `targets/employee-management/public/uploads` được khai báo `<directories realtime="yes" check_all="yes">` trong [`configs/wazuh/ossec.conf`](../../configs/wazuh/ossec.conf). Ngay khi tệp webshell xuất hiện, FIM phát sinh sự kiện tạo tệp mới (`rule 554`), kích hoạt Active Response [`yara_scanner.sh`](../../scripts/wazuh/yara_scanner.sh) chạy YARA quét tệp và ghi kết quả vào `/var/ossec/logs/active-responses.log`:
+
+![YARA khớp chữ ký Webshell_Detection và ghi log active-responses.log](screenshots/01-yara-webshell-match.png)
+
+Wazuh Manager giải mã dòng log `wazuh-yara:` bằng decoder `custom-yara-webshell` và kích hoạt **Rule `100005` (Level 12, `T1505.003`)**:
+
+![Cảnh báo Rule 100005 hiển thị trên Wazuh Threat Hunting](screenshots/02-wazuh-rule-100005-overview.png)
+
+![Chi tiết cảnh báo Rule 100005 kèm ánh xạ MITRE ATT&CK T1505.003](screenshots/03-wazuh-rule-100005-details.png)
+
+---
+
+### Giai đoạn 2 — Điều tra mạng & Truy vết C2 (`tcpdump` + Wireshark)
+
+Sau khi nhận cảnh báo webshell, Analyst thu giữ gói tin trên giao diện `ens34` nhằm xác định liệu mã độc đã thực thi và liên lạc ra ngoài hay chưa:
+
+```bash
+sudo tcpdump -i ens34 -s 0 "(port 8000 or host 192.168.129.128)" -w ~/c2_traffic.pcap
+```
+
+![Bắt gói tin mạng bằng tcpdump trên giao diện ens34](screenshots/04-tcpdump-c2-capture.png)
+
+Mở tệp [`c2_traffic.pcap`](../../evidence/03-webshell-c2-hunting/c2_traffic.pcap) bằng Wireshark và dùng **Follow TCP Stream (`tcp.stream eq 0`)** cho thấy máy chủ nạn nhân `192.168.129.129:48602` đã chủ động bắt tay TCP (SYN → SYN-ACK → ACK) tới `192.168.129.128:4444` và truyền dữ liệu cleartext (`whoami_output`):
+
+![Phân tích TCP Stream trên Wireshark xác nhận kết nối C2 ra cổng 4444](screenshots/05-wireshark-c2-tcp-stream.png)
+
+---
+
+### Giai đoạn 3 — Cô lập, Cách ly & Gia cố hệ thống
+
+Sau khi xác định chính xác IOC, Analyst thực hiện ứng phó theo trình tự:
+
+```bash
+# 1. Containment: chặn hai chiều IP C2
+sudo iptables -I INPUT  1 -s 192.168.129.128 -j DROP
+sudo iptables -I OUTPUT 1 -d 192.168.129.128 -j DROP
+
+# 2. Eradication & Quarantine: di chuyển mẫu mã độc, thu hồi toàn bộ quyền đọc/ghi/thực thi
+sudo mkdir -p /var/quarantine
+sudo mv ~/cybersecurity-home-lab/targets/employee-management/public/uploads/victory_webshell.js /var/quarantine/
+sudo chmod 000 /var/quarantine/victory_webshell.js
+
+# 3. Hardening: thu hẹp quyền thư mục uploads từ 777 về 755
+chmod 755 ~/cybersecurity-home-lab/targets/employee-management/public/uploads
+```
+
+![Thực thi chặn iptables hai chiều, cách ly tệp vào /var/quarantine và siết quyền chmod 755](screenshots/06-containment-eradication.png)
+
+---
+
+## 4. Bảng tổng hợp IOC (Indicators of Compromise)
+
+| Loại IOC | Giá trị | Ghi chú |
 |---|---|---|
-| Kali Linux | Tấn công / C2 (listener `4444`) | `192.168.129.128` |
-| Ubuntu Target | Web Node.js (`8000`) + Wazuh Agent | `192.168.129.129` |
-| Wazuh Manager | Giải mã log YARA, nổ Rule `100005` | `192.168.129.131` |
+| **Tên tệp mã độc** | `victory_webshell.js` | Vị trí ban đầu: `public/uploads/victory_webshell.js` |
+| **MD5** | `b2670ea72a3e46bd9c9ced6009324a14` | Lưu trong [`malware_hash.txt`](../../evidence/03-webshell-c2-hunting/malware_hash.txt) |
+| **SHA-256** | `481e48652876af52384785a2c703619acf4cc462c414189222aaa52e92d0e7e3` | Dùng để tra cứu Threat Intel (VirusTotal) |
+| **C2 Server** | `192.168.129.128:4444/TCP` | Reverse shell listener trên Kali Linux |
+| **Bằng chứng PCAP** | [`c2_traffic.pcap`](../../evidence/03-webshell-c2-hunting/c2_traffic.pcap) | 19 gói tin, xác nhận `tcp.stream eq 0` gửi `whoami_output` |
 
-**Luồng xử lý:** Webshell xuất hiện trong `public/uploads` → FIM (Rule `554`) gọi `yara_scanner.sh` → YARA khớp chữ ký, ghi `active-responses.log` → Manager nổ Rule `100005` → Analyst bắt gói tin lấy IOC → cô lập bằng `iptables`, cách ly tệp vào `/var/quarantine`, siết quyền thư mục.
+---
 
-## 3. Kết quả chính
+## 5. Đánh giá & Cải tiến Detection Engineering (v2)
 
-- **Phát hiện Endpoint:** YARA quét trúng `victory_webshell.js`; Wazuh hiển thị cảnh báo Level 12, `decoder: custom-yara-webshell`, `T1505.003`.
+- **Giảm False Positive cho YARA ([`webshell_detection_v2.yar`](../../detection-rules/yara/webshell_detection_v2.yar)):** Bản v1 dùng điều kiện `any of them` với các chuỗi phổ biến (`Buffer.from(`, `eval(`, `system(`) dễ báo nhầm trên thư viện hợp lệ. Bản v2 tách rule theo ngôn ngữ và yêu cầu tổ hợp hành vi (`child_process` + hàm thực thi + `req.query`/`net.connect`/`/bin/sh`).
+- **Tách trường trong Decoder ([`webshell_detection_v2.xml`](../../detection-rules/wazuh/webshell_detection_v2.xml)):** Bản v1 mới chỉ dùng `<prematch>`, chưa trích trường dữ liệu. Bản v2 tách `yara_rule` và `yara_file` để lọc trên dashboard và làm đầu vào cho playbook tự động cách ly tệp.
+- **Gia cố script Active Response ([`yara_scanner.sh`](../../scripts/wazuh/yara_scanner.sh)):** Đã bổ sung nháy kép bảo vệ biến `"$INPUT_JSON"`, xử lý trường hợp `jq` trả rỗng và thêm cờ `-w` để output YARA sạch.
 
-![YARA quét trúng](screenshots/01_ubuntu_yara_webshell_trigger.png)
+---
 
-![Chi tiết Rule 100005 và T1505.003](screenshots/02_yara_webshell_T1505_003_details.png)
-
-- **Điều tra mạng:** Wireshark xác nhận `192.168.129.129:48602` chủ động kết nối ra C2 `192.168.129.128:4444` và lộ dữ liệu cleartext (`whoami_output`).
-
-![TCP Stream C2](screenshots/04_wireshark_c2_tcp_stream.png)
-
-- **Ứng phó:** Chặn IP C2 ở cả `INPUT` và `OUTPUT`, chuyển Webshell vào `/var/quarantine` (`chmod 000`), hạ quyền `uploads` từ `777` về `755`.
-
-![Cô lập và vá cấu hình](screenshots/05_ubuntu_containment_eradication.png)
-
-## 4. Kết luận & Hướng phát triển
-
-Hoàn thiện phòng thủ đa lớp: phát hiện tức thời → điều tra C2 → ứng phó triệt để. Hướng phát triển: đưa Rule `100005` vào SOAR (n8n/Shuffle) gửi Hash về Telegram, thêm Suricata NIDS, tích hợp VirusTotal.
-
-> Chi tiết YARA rule, script Active Response, decoder/rule XML, lệnh `tcpdump`: xem document dự án.
+[← Kịch bản 02: SOAR Auto-Ban & Manual Ban](../02-auto-ban/README.md) · [Trang chủ](../../README.md) · [Kịch bản 04: SQLi & Suricata NIDS →](../04-sqli-suricata-detection/README.md)

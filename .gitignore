@@ -1,0 +1,28 @@
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+authd.pass
+
+# Dependencies
+node_modules/
+
+# Large / raw capture files (keep only curated evidence)
+*.pcapng
+captures/
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Office temp files
+~$*

@@ -1,0 +1,21 @@
+# local-sqli-v2.rules - Suricata SQLi signatures cho /lab/search (bản tăng cường)
+#
+# Thay thế local-sqli.rules (SID 9000001-9000002, rev:1). Nạp MỘT trong hai file, không nạp cả hai.
+# Cải tiến:
+#   - 9000001 rev2: bắt cả nháy đơn/kép, không cần khoảng trắng ('OR'1'='1), comment inline /**/, || và &&
+#   - 9000002 rev2: UNION [ALL] SELECT có chèn comment (UNION/**/SELECT)
+#   - 9000003: tautology dạng số, không có dấu nháy (1 OR 1=1)
+#   - 9000004: chuỗi kết thúc truy vấn sau dấu nháy (' -- , ' #, ' /*)
+#   - 9000005: payload SQLi gửi qua POST body
+# Ghi chú: http.uri là buffer đã chuẩn hóa (percent-decode), nên không cần khớp %27.
+# Trạng thái: CHƯA kiểm thử lại - xác minh bằng `suricata -T` và replay payload trước khi triển khai.
+
+alert http any any -> $HOME_NET 8000 (msg:"CUSTOM SQLi Attempt - Boolean/OR Payload on /lab/search"; flow:to_server,established; http.uri; content:"/lab/search"; depth:11; pcre:"/[\x27\x22](?:\s|\+|\/\*.*?\*\/)*(?:or|and|\|\||&&)(?:\s|\+|\/\*.*?\*\/|[\x27\x22(])+/i"; classtype:web-application-attack; reference:url,attack.mitre.org/techniques/T1190; sid:9000001; rev:2;)
+
+alert http any any -> $HOME_NET 8000 (msg:"CUSTOM SQLi Attempt - UNION SELECT on /lab/search"; flow:to_server,established; http.uri; content:"/lab/search"; depth:11; pcre:"/union(?:\s|\+|\/\*.*?\*\/)+(?:all(?:\s|\+|\/\*.*?\*\/)+)?select/i"; classtype:web-application-attack; reference:url,attack.mitre.org/techniques/T1190; sid:9000002; rev:2;)
+
+alert http any any -> $HOME_NET 8000 (msg:"CUSTOM SQLi Attempt - Numeric Tautology on /lab/search"; flow:to_server,established; http.uri; content:"/lab/search"; depth:11; pcre:"/\d+(?:\s|\+)+(?:or|and)(?:\s|\+)+\d+\s*=\s*\d+/i"; classtype:web-application-attack; reference:url,attack.mitre.org/techniques/T1190; sid:9000003; rev:1;)
+
+alert http any any -> $HOME_NET 8000 (msg:"CUSTOM SQLi Attempt - Comment Terminator on /lab/search"; flow:to_server,established; http.uri; content:"/lab/search"; depth:11; pcre:"/[\x27\x22](?:\s|\+)*(?:--|#|\/\*)/"; classtype:web-application-attack; reference:url,attack.mitre.org/techniques/T1190; sid:9000004; rev:1;)
+
+alert http any any -> $HOME_NET 8000 (msg:"CUSTOM SQLi Attempt - Payload in POST body"; flow:to_server,established; http.method; content:"POST"; http.request_body; pcre:"/(?:[\x27\x22](?:\s|\+)*(?:or|and)(?:\s|\+|[\x27\x22(])+|union(?:\s|\+|\/\*.*?\*\/)+select)/i"; classtype:web-application-attack; reference:url,attack.mitre.org/techniques/T1190; sid:9000005; rev:1;)

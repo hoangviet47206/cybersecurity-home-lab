@@ -1,0 +1,19 @@
+<!--
+  Cấu hình bổ sung trên Wazuh Agent (Ubuntu Target) cho Kịch bản 04.
+  Thêm khối dưới đây vào /var/ossec/etc/ossec.conf rồi:
+      sudo systemctl restart wazuh-agent
+
+  - eve.json : cảnh báo Suricata NIDS  -> decoder json -> rule 86600/86601 -> 100020
+  - app.json : log ứng dụng employee-management (route /lab/search) -> 86600 -> 100021..100023
+-->
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/suricata/eve.json</location>
+  </localfile>
+
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/employee-app/app.json</location>
+  </localfile>
+</ossec_config>

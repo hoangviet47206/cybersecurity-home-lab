@@ -1,0 +1,35 @@
+<!--
+  ssh_bruteforce_v2.xml - Mở rộng Kịch bản 01 (bản tăng cường)
+  Giữ nguyên rule 100001 (đã kiểm thử) và bổ sung rule 100002.
+
+  100002: Đăng nhập SSH THÀNH CÔNG (rule mặc định 5715) từ cùng IP vừa kích hoạt
+          100001 trong 5 phút => brute-force có khả năng đã thành công. Đây là cảnh báo
+          có độ ưu tiên cao nhất của kịch bản (tương tự ý tưởng rule mặc định 40112,
+          nhưng gắn trực tiếp với ngưỡng tùy chỉnh 100001).
+  Trạng thái: CHƯA kiểm thử lại - xác minh bằng wazuh-logtest hoặc Hydra với mật khẩu đúng.
+-->
+<group name="local,syslog,sshd,">
+
+  <!-- Đã kiểm thử: >= 5 lần sai mật khẩu trong 60 giây từ cùng IP -->
+  <rule id="100001" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>SSH Brute-Force Attack Detected: Nhận diện nhiều lần đăng nhập thất bại từ cùng một IP.</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Mới: brute-force theo sau bởi đăng nhập thành công -->
+  <rule id="100002" level="14" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>100001</if_matched_sid>
+    <same_source_ip />
+    <description>SSH Brute-Force SUCCESS: đăng nhập thành công từ $(srcip) ngay sau chuỗi brute-force (user: $(dstuser))</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+</group>
