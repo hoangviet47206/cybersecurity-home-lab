@@ -1,0 +1,33 @@
+<!--
+  ossec-agent-windows.xml
+  Bổ sung vào C:\Program Files (x86)\ossec-agent\ossec.conf trên WS01 và DC01
+  để Wazuh Agent thu thập Windows Security, Sysmon và PowerShell ScriptBlock Logs.
+  Sau khi lưu: Restart-Service WazuhSvc
+-->
+<ossec_config>
+
+  <!-- Sysmon Operational (Event ID 1, 3, 10, 11, 13...) -->
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <!-- PowerShell Operational (Event ID 4103, 4104 - ScriptBlock Logging) -->
+  <localfile>
+    <location>Microsoft-Windows-PowerShell/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <!-- Windows Security (4624, 4625, 4688, 4698, 4769...) -->
+  <localfile>
+    <location>Security</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <!-- Windows System (7045 - New Service Installed) -->
+  <localfile>
+    <location>System</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+</ossec_config>

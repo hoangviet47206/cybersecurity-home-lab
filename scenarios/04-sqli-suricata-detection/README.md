@@ -2,6 +2,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
+| **Phân nhóm** | **Nhóm 1 — Tấn công vành đai & Xâm nhập ban đầu (Perimeter)** · ✅ Hoàn thành |
 | **MITRE ATT&CK** | `T1190` — Exploit Public-Facing Application |
 | **Suricata NIDS Rules** | `SID 9000001` (Boolean/OR) · `SID 9000002` (UNION SELECT) — [`local-sqli.rules`](../../detection-rules/suricata/local-sqli.rules) ([v2](../../detection-rules/suricata/local-sqli-v2.rules)) |
 | **Wazuh SIEM Rules** | `100020` (NIDS, L10) · `100021` (App nền, L3) · `100022` (SQLi thành công, L12) · `100023` (SQL error, L8) — [`sqli_detection.xml`](../../detection-rules/wazuh/sqli_detection.xml) ([v2](../../detection-rules/wazuh/sqli_detection_v2.xml)) |
@@ -120,4 +121,4 @@ Sau khi kiểm chứng toàn bộ luồng v1, có 4 điểm yếu về độ bao
 
 ---
 
-[← Kịch bản 03: Webshell & C2 Hunting](../03-webshell-c2-hunting/README.md) · [Quay về trang chủ](../../README.md)
+[← Kịch bản 02: SOAR Auto-Ban & Manual Ban](../02-auto-ban/README.md) · [Trang chủ](../../README.md) · [Chuyển sang Nhóm 2 — Kịch bản 03: Webshell & C2 →](../03-webshell-c2-hunting/README.md)

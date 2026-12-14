@@ -1,0 +1,92 @@
+<!--
+  windows_post_compromise.xml
+  Wazuh Custom Rules cho Nhóm 2 — Post-Compromise trên Windows & Active Directory
+  (Kịch bản 05, 06, 07).
+
+  Đích triển khai: /var/ossec/etc/rules/local_rules.xml trên Wazuh Manager (192.168.129.131)
+  Trạng thái: Sẵn sàng triển khai & kiểm thử (chưa chạy thực tế trong lab).
+-->
+<group name="windows,sysmon,post_compromise,">
+
+  <!-- ======================================================================
+       KỊCH BẢN 05: Execution — Encoded PowerShell (T1059.001)
+       ====================================================================== -->
+  <rule id="100030" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(\s-(e|ec|en|enc|encodedcommand)\s|FromBase64String|DownloadString|IEX\s*\()</field>
+    <description>Windows Sysmon: Suspicious Encoded/Download PowerShell execution on $(win.system.computer) by $(win.eventdata.user)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100031" level="10">
+    <if_sid>60009</if_sid>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(Invoke-Expression|IEX|DownloadString|FromBase64String|Invoke-Mimikatz|Net\.WebClient)</field>
+    <description>Windows PowerShell 4104: Suspicious ScriptBlock execution detected on $(win.system.computer)</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027</id>
+    </mitre>
+  </rule>
+
+  <!-- ======================================================================
+       KỊCH BẢN 06: Credential Access — LSASS Dump & Kerberoasting
+       ====================================================================== -->
+  <rule id="100032" level="12">
+    <if_group>sysmon_event_10</if_group>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^(0x1010|0x1410|0x1438|0x143a|0x1fffff)$</field>
+    <field name="win.eventdata.sourceImage" negate="yes" type="pcre2">(?i)\\(MsMpEng|svchost|csrss|wininit|lsass|WmiPrvSE|taskmgr)\.exe$</field>
+    <description>Windows Sysmon: Potential LSASS memory dumping by $(win.eventdata.sourceImage) on $(win.system.computer)</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100033" level="11">
+    <if_group>windows_security</if_group>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+    <field name="win.eventdata.serviceName" negate="yes" type="pcre2">(?i)(^krbtgt|\$$)</field>
+    <description>Active Directory: Potential Kerberoasting (RC4 0x17 TGS request for $(win.eventdata.serviceName)) by $(win.eventdata.targetUserName)</description>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+  </rule>
+
+  <!-- ======================================================================
+       KỊCH BẢN 07: Persistence & Lateral Movement
+       ====================================================================== -->
+  <rule id="100034" level="9">
+    <if_group>windows_security</if_group>
+    <field name="win.system.eventID">^4698$</field>
+    <description>Windows Persistence: New Scheduled Task created ($(win.eventdata.taskName)) on $(win.system.computer)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
+
+  <rule id="100035" level="10">
+    <if_group>sysmon_event_13</if_group>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\CurrentVersion\\(Run|RunOnce)\\</field>
+    <description>Windows Persistence: Registry Run/RunOnce key modified ($(win.eventdata.targetObject)) on $(win.system.computer)</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100036" level="12">
+    <if_group>windows_system</if_group>
+    <field name="win.system.eventID">^7045$</field>
+    <field name="win.eventdata.serviceName" type="pcre2">(?i)(PSEXESVC|RemComSvc|paexec)</field>
+    <description>Windows Lateral Movement: Remote execution service ($(win.eventdata.serviceName)) installed on $(win.system.computer)</description>
+    <mitre>
+      <id>T1021.002</id>
+      <id>T1569.002</id>
+    </mitre>
+  </rule>
+
+</group>

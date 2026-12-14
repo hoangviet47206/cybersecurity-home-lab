@@ -2,6 +2,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
+| **Phân nhóm** | **Nhóm 1 — Tấn công vành đai & Xâm nhập ban đầu (Perimeter)** · ✅ Hoàn thành |
 | **MITRE ATT&CK** | `T1110.001` — Brute Force: Password Guessing |
 | **Custom Rule** | `100001` (Level 10 · `frequency="5"` · `timeframe="60"` · `same_source_ip`) |
 | **Nguồn log** | `sshd` qua `journald` / `/var/log/auth.log` trên Ubuntu Target (`:2222`) |

@@ -2,6 +2,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
+| **Phân nhóm** | **Nhóm 2 — Sau xâm nhập & Điều tra nội bộ (Post-Compromise · Linux)** · ✅ Hoàn thành |
 | **MITRE ATT&CK** | `T1505.003` (Server Software Component: Web Shell) · `T1059.004` (Unix Shell) |
 | **Custom Rule & Decoder** | Decoder `custom-yara-webshell` · Rule `100005` (Level 12) |
 | **Công cụ & Cơ chế** | Wazuh FIM realtime (`rule 554`) · YARA · `yara_scanner.sh` · `tcpdump` · Wireshark · `iptables` |
@@ -101,4 +102,4 @@ chmod 755 ~/cybersecurity-home-lab/targets/employee-management/public/uploads
 
 ---
 
-[← Kịch bản 02: SOAR Auto-Ban & Manual Ban](../02-auto-ban/README.md) · [Trang chủ](../../README.md) · [Kịch bản 04: SQLi & Suricata NIDS →](../04-sqli-suricata-detection/README.md)
+[← Quay về trang chủ](../../README.md) · [Kịch bản 05: Encoded PowerShell (Windows) →](../05-windows-powershell-execution/README.md)

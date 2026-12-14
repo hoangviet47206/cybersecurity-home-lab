@@ -2,6 +2,7 @@
 
 | Thuộc tính | Giá trị |
 |---|---|
+| **Phân nhóm** | **Nhóm 1 — Tấn công vành đai & Xâm nhập ban đầu (Perimeter)** · ✅ Hoàn thành |
 | **Rule kích hoạt** | `100001` (Level 10 · SSH Brute-Force · `T1110.001`) |
 | **Hướng A (Auto-Ban)** | Wazuh Active Response (`firewall-drop`) → `iptables DROP` trên Ubuntu Target |
 | **Hướng B (Manual Ban)** | Wazuh Integration → **Shuffle SOAR** → Telegram Bot (`[Ban]`) → Wazuh REST API (`:55000`) |
@@ -89,4 +90,4 @@ Luồng phản ứng bán tự động gồm hai workflow trên **Shuffle SOAR**
 
 ---
 
-[← Kịch bản 01: SSH Brute-Force](../01-ssh-bruteforce/README.md) · [Trang chủ](../../README.md) · [Kịch bản 03: Webshell & C2 Hunting →](../03-webshell-c2-hunting/README.md)
+[← Kịch bản 01: SSH Brute-Force](../01-ssh-bruteforce/README.md) · [Trang chủ](../../README.md) · [Kịch bản 04: SQLi & Suricata NIDS →](../04-sqli-suricata-detection/README.md)
